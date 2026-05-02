@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 215 25% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 215 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 93%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 215 15% 92%;
+    --muted-foreground: 215 10% 50%;
+
+    --accent: 35 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 215 90% 52%;
+
+    --radius: 1rem;
+
+    /* Weather-specific tokens */
+    --weather-sun: 42 100% 58%;
+    --weather-cloud: 215 15% 75%;
+    --weather-rain: 215 70% 55%;
+    --weather-clear-start: 205 85% 55%;
+    --weather-clear-end: 195 75% 70%;
+    --weather-cloudy-start: 215 15% 60%;
+    --weather-cloudy-end: 215 10% 75%;
+    --weather-rainy-start: 220 30% 40%;
+    --weather-rainy-end: 215 25% 55%;
+    --weather-night-start: 230 35% 15%;
+    --weather-night-end: 225 30% 25%;
+
+    --glass: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.3;
+    --glass-strong: 0 0% 100% / 0.85;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 225 30% 8%;
+    --foreground: 210 40% 95%;
+    --card: 225 25% 12%;
+    --card-foreground: 210 40% 95%;
+    --popover: 225 25% 12%;
+    --popover-foreground: 210 40% 95%;
+    --primary: 215 90% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 20% 18%;
+    --secondary-foreground: 210 40% 95%;
+    --muted: 225 15% 18%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 35 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 225 15% 20%;
+    --input: 225 15% 20%;
+    --ring: 215 90% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer base {
+  /* Background com gradiente vertical suave + leve textura para profundidade */
+  body {
+    background-image:
+      radial-gradient(ellipse at top, hsl(var(--accent) / 0.18), transparent 60%),
+      linear-gradient(180deg, hsl(var(--accent) / 0.08) 0%, hsl(var(--accent) / 0.16) 50%, hsl(var(--accent) / 0.28) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border;
+    background: hsla(var(--glass));
+    border-color: hsla(var(--glass-border));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-card-strong {
+    @apply rounded-2xl border;
+    background: hsla(var(--glass-strong));
+    border-color: hsla(var(--glass-border));
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+
+  .weather-gradient-clear {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--weather-clear-start)),
+      hsl(var(--weather-clear-end))
+    );
+  }
+
+  .weather-gradient-cloudy {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--weather-cloudy-start)),
+      hsl(var(--weather-cloudy-end))
+    );
+  }
+
+  .weather-gradient-rainy {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--weather-rainy-start)),
+      hsl(var(--weather-rainy-end))
+    );
+  }
+
+  .weather-gradient-night {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--weather-night-start)),
+      hsl(var(--weather-night-end))
+    );
+  }
+}
